@@ -1,0 +1,11 @@
+node_modules/
+web/dist/
+data/
+insights/
+__pycache__/
+*.pyc
+.DS_Store
+.venv/
+*.tsbuildinfo
+moments/
+config.json

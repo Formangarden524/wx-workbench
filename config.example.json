@@ -1,0 +1,10 @@
+{
+  "time_range": {"mode": "recent", "days": 90},
+  "include_top_sessions": 0,
+  "include_sessions": [
+    "我的目标群1（123456789@chatroom）",
+    "我的目标群2（987654321@chatroom）"
+  ],
+  "exclude_sessions": ["filehelper", "@placeholder_foldgroup", "brandsessionholder"],
+  "stopwords_extra": []
+}
