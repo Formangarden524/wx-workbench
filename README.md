@@ -7,6 +7,17 @@ Built on top of [wx-cli](https://github.com/pandorafuture/wx-cli) (macOS WeChat 
 Chat data never leaves your machine: everything is derived from wx-cli's local decrypted cache,
 and all data directories are git-ignored by design.
 
+**What it gives you:**
+
+1. **Full local access** to your own WeChat data — chat history (friends & groups) and Moments
+   timeline; text exported and analyzed at scale, media referenced by index/link
+2. **Analysis & visualization** — member rankings, activity heatmaps, TF-IDF topics, @/quote
+   interaction networks, quote candidates, DM focus comparison, searchable Moments archive
+3. **Group triage** — a 4-dimension value score (activity / your engagement / signal-to-noise /
+   content density) with evidence-based keep-or-leave recommendations
+4. **Deep mining** — an insights loop for secondary analysis: needs, pain points, behavior
+   patterns and knowledge, verified against raw messages via an AI agent
+
 - `scripts/build_data.py` — export & analyze chats (member ranking, TF-IDF topics, interactions, quotes, shares)
 - `scripts/moments_export.py` — export cached Moments to a searchable offline HTML page
 - `scripts/group_audit.py` / `safe_exit.py` — group value scoring and "which groups should I leave" evidence
