@@ -31,6 +31,50 @@ MIT License. 中文说明见下文。
 
 从微信聊天记录挖掘价值信息：群聊互动/话题/金句、私聊关注点对比、深度洞察报告。
 
+## 前置：安装与配置 wx-cli
+
+本项目完全基于 [wx-cli](https://github.com/pandorafuture/wx-cli) 的解密能力，请先完成其安装与首次配置（细节以 wx-cli 官方文档为准）。
+
+### 1. 系统准备（密钥提取需要）
+
+提取数据库密钥需要 **SIP 已禁用**（Recovery 模式执行 `csrutil disable`），并启用开发者工具：
+
+```bash
+sudo DevToolsSecurity -enable
+sudo dscl . append /Groups/_developer GroupMembership $USER
+xcode-select --install   # 提供 lldb 和 python3
+```
+
+> 若只是使用他人已解密的缓存副本，可跳过本步。
+
+### 2. 安装 wx-cli
+
+推荐直接下载预编译二进制（macOS arm64）：
+
+```bash
+curl -fSL "$(curl -fsSL https://api.github.com/repos/pandorafuture/wx-cli/releases/latest \
+  | grep -o '"browser_download_url": "[^"]*macos-arm64[^"]*"' | cut -d'"' -f4)" -o wx-cli.tar.gz
+tar xzf wx-cli.tar.gz && mkdir -p ~/.local/bin && mv wx-cli ~/.local/bin/ && chmod +x ~/.local/bin/wx-cli
+echo 'export PATH="$HOME/.local/bin:$PATH"' >> ~/.zshrc && source ~/.zshrc
+wx-cli --version
+```
+
+或从源码构建（需要 Rust 工具链）：`cargo build --release`，产物在 `target/release/wx-cli`。
+
+### 3. 首次配置（每个微信账号一次）
+
+```bash
+wx-cli doctor                 # 前置条件自检，按提示修复
+wx-cli key extract            # 提取密钥（会重启微信，需 SIP 已禁用）
+wx-cli decrypt                # 解密全部数据库到本地缓存
+wx-cli sessions               # 验证：能看到会话列表即成功
+```
+
+### 4. 日常维护
+
+- 聊天记录有更新后：`wx-cli decrypt --incremental` 增量解密，再跑本项目的数据生成器
+- 朋友圈备份直接读本项目的解密缓存，无需额外操作；新刷的朋友圈先让微信缓存，再 `decrypt --incremental`
+
 ## 快速开始
 
 ```bash
